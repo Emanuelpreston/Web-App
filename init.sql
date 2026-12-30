@@ -3,6 +3,7 @@ USE ecommerce_db;
 
 CREATE TABLE IF NOT EXISTS orders (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    total_amount DECIMAL(10, 2),
+    total_amount DECIMAL(10, 2) NOT NULL,
+    items_json JSON,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

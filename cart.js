@@ -42,42 +42,43 @@ function renderCart() {
 // Render cart immediately when cart.html loads
 renderCart();
 
-
-// --- NEW: CHECKOUT BUTTON BACKEND INTEGRATION ---
+// --- CHECKOUT BUTTON BACKEND INTEGRATION ---
 const checkoutBtn = document.querySelector('.checkout-btn');
 
 if (checkoutBtn) {
   checkoutBtn.addEventListener('click', async () => {
-    // Check if cart is empty before sending
     if (cart.length === 0) {
       alert('Your cart is empty!');
       return;
     }
 
-    // Calculate total dynamically from current total text content
     const totalAmount = parseFloat(carttotal.textContent) || 0;
 
     try {
-      // Send cart data to your Node.js backend via fetch()
-      const response = await fetch('/api/checkout', {
+      const response = await fetch('/api/orders', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           cartItems: cart,
-          totalAmount: totalAmount
+          totalAmount
         })
       });
 
-      const data = await response.json();
+      const payload = await response.json();
 
-      if (data.success) {
-        alert(data.message); // Shows success message from your server!
-        localStorage.removeItem('cart'); // Clear cart in storage
-        cart = []; // Empty local array
-        renderCart(); // Refresh the cart view on screen
+      if (!response.ok) {
+        alert(payload.error || `Checkout failed (HTTP ${response.status}).`);
+        return;
       }
+
+      const order = payload.data;
+      alert(`Order #${order.id} placed for $${Number(order.totalAmount).toFixed(2)}!`);
+
+      localStorage.removeItem('cart');
+      cart = [];
+      renderCart();
     } catch (error) {
       console.error('Error connecting to backend server:', error);
       alert('Failed to connect to checkout server.');
