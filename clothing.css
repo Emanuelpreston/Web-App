@@ -1,0 +1,80 @@
+/*restore default browser margins*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-left: 20px;
+    padding: 20px;
+}
+
+.product-card {
+    background-color: #fff;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    padding: 10px;
+    text-align: center;
+    opacity: 1;
+}
+
+.product-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}   
+
+.product-grid button {
+    border: none;
+    border-radius: 25px;
+    color: white;
+    background-color:#232f3e;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;            /* Vertically centers them */
+  background-color: #5f4141;      /* Your custom color */
+  padding: 10px 20px;
+  border-radius: 12px;
+}
+
+.navbar h1 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin: 0;                      /* Removes default browser margins */
+  background: none;               /* Removes extra background if unwanted */
+ 
+  
+}
+
+.navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 14px;
+  border-radius: 8px;
+  
+}
+
+.navbar a:hover {
+  color: red;
+  padding: 14px;
+}

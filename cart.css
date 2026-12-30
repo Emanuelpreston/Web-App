@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+
+
+
+/* Styling the Cart Container as a Sidebar */
+.cart-container {
+  top: 80px; /* Sits right below your navbar */
+  right: 20px;
+  width: 300px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  z-index: 100; /* Keeps it above other content */
+  color: #333333;
+  margin: 40px auto;
+  
+}
+
+
+
+/* for the cart items*/
+.cart-items {
+    list-style: none;
+  padding: 0;
+  margin: 0 0 15px 0;
+  max-height: 250px; /* Scrollbar if many items */
+  overflow-y: auto;
+}
+
+/* for the cart items individually*/
+.cart-items li {
+    padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+/* Total Section */
+.cart-container p {
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-align: right;
+  margin-top: 10px;
+  color: #111;
+}
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;            /* Vertically centers them */
+  background-color: #5f4141;      /* Your custom color */
+  padding: 10px 20px;
+  border-radius: 12px;
+
+  
+}
+
+.navbar h1 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin: 0;                      /* Removes default browser margins */
+  background: none;               /* Removes extra background if unwanted */
+ 
+  
+}
+
+.navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 14px;
+  border-radius: 8px;
+  
+}
+
+.navbar a:hover {
+  color: red;
+  padding: 14px;
+}
+
+#bg-video {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  z-index: -1;        /* Pushes the video behind all your website text and boxes */
+  object-fit: cover;  /* Ensures the video scales correctly without stretching weirdly */
+}
+
+
+.checkout-btn {
+  border-radius: 25px;
+  border: none;
+  background-color:#333333;
+  color: #ffffff;
+  padding: 10px;
+  cursor: pointer;
+  
+}
