@@ -84,3 +84,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 150); // Small delay for a smooth entrance
   }
 });
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const promoSection = document.getElementById('promo-split');
+  if (!promoSection) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          promoSection.classList.add('in-view');
+          observer.unobserve(promoSection); // animate once
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  observer.observe(promoSection);
+});
