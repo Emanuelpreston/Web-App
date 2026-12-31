@@ -13,6 +13,29 @@ body {
     
 }
 
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(Books.jpg);
+    background-repeat: no-repeat;   /* prevent tilling or image repeating */
+    background-position: center;    /* center the image*/
+    background-size: cover;         /* so it covers the entire website */
+    opacity: 1;
+    z-index: -1;
+    clip-path: inset(0 100% 0 0); /* hidden on the right */
+  transition: clip-path 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+}
+
+body.come-in::before {
+  clip-path: inset(0 0 0 0); /* reveal the entire image */
+}
+
+
 .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

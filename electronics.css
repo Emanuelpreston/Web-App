@@ -13,6 +13,29 @@ body {
     
 }
 
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(Electronics.jpg);
+    background-repeat: no-repeat;   /* prevent tilling or image repeating */
+    background-position: center;    /* center the image*/
+    background-size: cover;         /* so it covers the entire website */
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    z-index: -1;
+    pointer-events: none; /* Ensures the background doesn't interfere with clicks */
+
+}
+
+body.come-in::before {
+  opacity: 1; /* Or 0.45 if you want the white product cards to pop more */
+}
+
+
 .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
