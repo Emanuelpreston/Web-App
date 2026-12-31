@@ -1,13 +1,6 @@
 
 
-// this is for the sidebar fade in//
-const sidebar = document.querySelector('.sidebar');
 
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-    sidebar.classList.add('fade-in');
-    }, 50);
-})
 
 
 //this is for flipping of the product cards//
@@ -104,4 +97,32 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   observer.observe(promoSection);
+});
+
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const revealObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      if (entry.target.classList.contains('about-band')) {
+        entry.target.classList.add('in-view');
+      } else if (entry.target.classList.contains('contact-form-section')) {
+        entry.target.classList.add('flip');
+      }
+
+      observer.unobserve(entry.target);
+    });
+  },
+  { threshold: 0.18, rootMargin: '0px 0px -40px 0px' }
+);
+
+document.querySelectorAll('.about-band, .contact-form-section').forEach((el) => {
+  if (prefersReducedMotion) {
+    el.classList.add(el.classList.contains('about-band') ? 'in-view' : 'flip');
+  } else {
+    revealObserver.observe(el);
+  }
 });
