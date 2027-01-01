@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us</title>
+  
+  />
+  <link rel="stylesheet" href="contact.css" />
+</head>
+<body>
+
+  <!-- HERO + OVERLAPPING FORM WRAPPER -->
+  <div class="contact-page">
+    <!-- Top Background Banner -->
+    <section class="hero-bg">
+      <div class="hero-overlay"></div>
+
+      <!-- Transparent Navbar -->
+      <header class="navbar">
+        <a href="index.html" class="brand">SaveAll</a>
+        <nav class="nav-links">
+          <a href="main.html">Home</a>
+         
+        </nav>
+        <a href="cart.html" class="nav-cta">View Cart</a>
+      </header>
+    </section>
+
+    <!-- Main 2-Column Content Container -->
+    <main class="contact-container">
+      <!-- Left Column -->
+      <div class="contact-left">
+        <div class="hero-info">
+          <h1>contact us</h1>
+          <p class="hero-subtitle">
+            Have a question about an order, sizing, or delivery? Contact our team
+            today and we’ll be happy to help.
+          </p>
+
+          <div class="info-block">
+            <span class="info-label">CALL</span>
+            <a href="tel:+1234567890" class="info-value">+1 234 567 890</a>
+          </div>
+
+          <div class="info-block">
+            <span class="info-label">EMAIL</span>
+            <a href="mailto:support@yourshop.com" class="info-value">
+              support@yourshop.com
+            </a>
+          </div>
+
+          <div class="info-block">
+            <span class="info-label">SOCIAL</span>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower-left text sitting in the white section -->
+        <div class="bottom-note">
+          <p>
+            Whether you’re tracking a shipment, checking product availability, or
+            looking for a bulk order quote, our support team responds within one
+            business day.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Overlapping White Form Card -->
+      <div class="contact-card">
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              placeholder="Please enter your first name..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              placeholder="Please enter your last name..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Please enter your email address..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="Please enter your phone number..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="2"
+              placeholder="Please let us know what you're looking for..."
+              required
+            ></textarea>
+          </div>
+
+          <p class="legal-note">
+            This form is protected for your privacy. View our
+            <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.
+          </p>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="privacyCheck" required />
+            <span>I agree to the <a href="#">Privacy Policy</a></span>
+          </label>
+
+          <button type="submit" class="submit-btn">SUBMIT ENQUIRY</button>
+
+          <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Optional Floating Chat Button (bottom-right) -->
+  <button class="chat-fab" type="button" aria-label="Chat with us">
+    <i class="fas fa-comment-dots"></i>
+  </button>
+
+  <script src="contact.js"></script>
+</body>
+</html>

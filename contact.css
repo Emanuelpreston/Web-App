@@ -1,0 +1,439 @@
+:root {
+  --bg-white: #ffffff;
+  --text-dark: #1f2937;
+  --text-muted: #6b7280;
+  --text-light: #f8fafc;
+  --line-color: #9ca3af;
+  --line-focus: #0f766e;
+  --accent-teal: #76d7c4;
+  --hero-height: 520px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  background: var(--bg-white);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+.contact-page {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ===== HERO BACKGROUND ===== */
+.hero-bg {
+  position: relative;
+  height: var(--hero-height);
+  /* Replace this URL with your own image in /images/... */
+  background-image: url(Contact.jpg);
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 30, 0.72) 0%,
+    rgba(15, 23, 30, 0.35) 55%,
+    rgba(15, 23, 30, 0.45) 100%
+  );
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #fff;
+}
+
+.nav-cta {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-cta:hover {
+  background: #fff;
+  color: #111827;
+}
+
+/* ===== MAIN 2-COLUMN LAYOUT (OVERLAPS HERO) ===== */
+.contact-container {
+  position: relative;
+  z-index: 3;
+  max-width: 1080px;
+  margin: calc(-1 * var(--hero-height) + 120px) auto 5rem;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* ===== LEFT COLUMN ===== */
+.hero-info {
+  color: var(--text-light);
+  min-height: calc(var(--hero-height) - 120px);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 2.5rem;
+}
+
+.hero-info h1 {
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  text-transform: lowercase;
+}
+
+.hero-subtitle {
+  max-width: 340px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2.4rem;
+}
+
+.info-block {
+  margin-bottom: 1.5rem;
+}
+
+.info-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 0.35rem;
+}
+
+.info-value {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 400;
+  transition: opacity 0.15s ease;
+}
+
+.info-value:hover {
+  opacity: 0.8;
+}
+
+.social-links {
+  display: flex;
+  gap: 1.1rem;
+  margin-top: 0.35rem;
+}
+
+.social-links a {
+  color: #fff;
+  font-size: 1.1rem;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.social-links a:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+.bottom-note {
+  padding-top: 2.5rem;
+  max-width: 340px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+/* ===== RIGHT COLUMN: WHITE OVERLAPPING CARD ===== */
+.contact-card {
+  background: #fff;
+  padding: 3rem 3.25rem;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+}
+
+.form-group {
+  margin-bottom: 1.75rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line-color);
+  padding: 0.45rem 0 0.6rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  background: transparent;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #cbd5e1;
+  font-style: italic;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-bottom-color: var(--line-focus);
+}
+
+.legal-note {
+  font-size: 0.68rem;
+  color: #9ca3af;
+  margin: 0.25rem 0 1.25rem;
+  line-height: 1.5;
+}
+
+.legal-note a,
+.checkbox-row a {
+  color: #374151;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.legal-note a:hover,
+.checkbox-row a:hover {
+  text-decoration: underline;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: #4b5563;
+  margin-bottom: 1.75rem;
+  cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #111827;
+  cursor: pointer;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 0.95rem 1.2rem;
+  background: #fff;
+  border: 1px solid #4b5563;
+  color: #111827;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.submit-btn:hover {
+  background: #111827;
+  border-color: #111827;
+  color: #fff;
+}
+
+.form-feedback {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  min-height: 1.2em;
+}
+
+.form-feedback.success {
+  color: #0f766e;
+}
+
+.form-feedback.error {
+  color: #b91c1c;
+}
+
+/* ===== FLOATING CHAT BUTTON ===== */
+.chat-fab {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent-teal);
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  transition: transform 0.15s ease;
+  z-index: 10;
+}
+
+.chat-fab:hover {
+  transform: scale(1.06);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: calc(-1 * var(--hero-height) + 100px);
+  }
+
+  .hero-info {
+    min-height: auto;
+    padding-bottom: 0;
+  }
+
+  .bottom-note {
+    display: none;
+  }
+
+  .contact-card {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* ===== PAGE LOAD ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Soft fade on the hero background */
+.hero-bg {
+  animation: fadeIn 0.9s ease both;
+}
+
+/* Navbar drops in softly */
+.navbar {
+  animation: fadeDown 0.7s ease 0.1s both;
+}
+
+/* Left column items stagger in smoothly */
+.hero-info h1,
+.hero-subtitle,
+.info-block,
+.bottom-note {
+  opacity: 0;
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-info h1                { animation-delay: 0.18s; }
+.hero-subtitle               { animation-delay: 0.28s; }
+.info-block:nth-of-type(1)   { animation-delay: 0.38s; }
+.info-block:nth-of-type(2)   { animation-delay: 0.48s; }
+.info-block:nth-of-type(3)   { animation-delay: 0.58s; }
+.bottom-note                 { animation-delay: 0.68s; }
+
+/* White overlapping card floats up */
+.contact-card {
+  opacity: 0;
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+/* Subtle pop-in for the floating chat button */
+.chat-fab {
+  opacity: 0;
+  animation: fadeUp 0.55s ease 0.75s forwards;
+}
+
+/* Accessibility: respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg,
+  .navbar,
+  .hero-info h1,
+  .hero-subtitle,
+  .info-block,
+  .bottom-note,
+  .contact-card,
+  .chat-fab {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
