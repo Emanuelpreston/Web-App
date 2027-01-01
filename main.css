@@ -19,7 +19,6 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url(pexels-scottwebb-532563.jpg);
     background-repeat: no-repeat;   /* prevent tilling or image repeating */
     background-position: center;    /* center the image*/
     background-size: cover;         /* so it covers the entire website */

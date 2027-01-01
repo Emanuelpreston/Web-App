@@ -16,39 +16,43 @@
   </header>
 
     <main>
-        <section class="featured-products">
+        <section class="clothing-section" id="clothing" aria-label="Clothing">
+  <div class="horizontal-cards">
+    <article class="clothing-card" data-product-id="cloth-1">
+      <img src="White shirt.jpg" alt="Heavyweight Cotton Overshirt" class="clothing-card__img">
 
-            <div class="product-grid">
-                <div class="product-card">
-                    <img class="product" src="White shirt.jpg" alt="White Shirt">
-                    <h3>White Shirt</h3>
-                    <p>$19.99</p>
-                    
-                </div>
-                
-                <div class="product-card">
-                    <img class="product" src="Black shirt.jpg" alt="Black Shirt">
-                    <h3>Black Shirt</h3>
-                    <p>$19.99</p>
-                    
-                </div>
-                
-                  <div class="product-card">
-                    <img class="product" src="Blue shirt.jpg" alt="Blue Shirt">
-                    <h3>Blue Shirt</h3>
-                    <p>$19.99</p>
-                    
-                </div>
+      <div class="clothing-card__body">
+        <div class="clothing-card__text">
+          <h3>Heavyweight Cotton Overshirt</h3>
+          <p>Relaxed boxy fit in breathable twill with horn buttons and chest pockets.</p>
+        </div>
 
-                  <div class="product-card">
-                    <img class="product" src="Orange shirt.jpg" alt="Orange Shirt">
-                    <h3>Orange Shirt</h3>
-                    <p>$19.99</p>
-                </div>
+        <div class="clothing-card__footer">
+          <span class="clothing-card__price">$58.00</span>
+          <button type="button" class="clothing-card__btn">Add to Cart</button>
+        </div>
+      </div>
+    </article>
 
-            </div>
-        </section>
+    <article class="clothing-card" data-product-id="cloth-2">
+      <img src="Black shirt.jpg" alt="Everyday Knit Crewneck" class="clothing-card__img">
+
+      <div class="clothing-card__body">
+        <div class="clothing-card__text">
+          <h3>Everyday Knit Crewneck</h3>
+          <p>Soft midweight knit designed for layering across cool mornings and travel.</p>
+        </div>
+
+        <div class="clothing-card__footer">
+          <span class="clothing-card__price">$74.00</span>
+          <button type="button" class="clothing-card__btn">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
     </main>
 </body>
 
 <script src="clothing.js"></script>
+<script src="add-to-cart.js" defer></script>

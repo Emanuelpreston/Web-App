@@ -16,39 +16,43 @@
   </header>
 
     <main>
-        <section class="featured-products">
+        
+        <div class="horizontal-cards">
+            <article class="book-card" data-product-id="book-1">
+            <img src="Book 1.jpg" alt="Clean Code cover" class="book-card__img">
 
-            <div class="product-grid">
-                <div class="product-card">
-                    <img class="product" src="Book 1.jpg" alt="Book 1">
-                    <h3>Book 1</h3>
-                    <p>$19.99</p>
-                    
-                </div>
-                
-                <div class="product-card">
-                    <img class="product" src="Book 2.jpg" alt="Book 2">
-                    <h3>Book 2</h3>
-                    <p>$24.99</p>
-                    
-                </div>
-                
-                  <div class="product-card">
-                    <img class="product" src="Book 3.jpg" alt="Book 3">
-                    <h3>Book 3</h3>
-                    <p>$19.99</p>
-                    
+            <div class="book-card__body">
+                <div class="book-card__text">
+                <h3>Clean Code</h3>
+                <p>Practical habits for readable, maintainable software and everyday engineering.</p>
                 </div>
 
-                  <div class="product-card">
-                    <img class="product" src="Book 4.jpg" alt="Book 4">
-                    <h3>Book 4</h3>
-                    <p>$29.99</p>
+                <div class="book-card__footer">
+                <span class="book-card__price">$24.99</span>
+                <button type="button" class="book-card__btn">Add to Cart</button>
                 </div>
-
             </div>
+            </article>
+
+            <article class="book-card" data-product-id="book-2">
+            <img src="Book 2.jpg" alt="Atomic Habits cover" class="book-card__img">
+
+            <div class="book-card__body">
+                <div class="book-card__text">
+                <h3>Atomic Habits</h3>
+                <p>Small daily systems that compound into lasting routines and focus.</p>
+                </div>
+
+                <div class="book-card__footer">
+                <span class="book-card__price">$18.50</span>
+                <button type="button" class="book-card__btn">Add to Cart</button>
+                </div>
+            </div>
+            </article>
+        </div>
         </section>
     </main>
 </body>
 
 <script src="books.js"></script>
+<script src="add-to-cart.js" defer></script>

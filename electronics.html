@@ -16,39 +16,43 @@
   </header>
 
     <main>
-        <section class="featured-products">
+                <section class="electronics-section" id="electronics" aria-label="Electronics">
+  <div class="horizontal-cards">
+    <article class="electronics-card" data-product-id="elec-1">
+      <img src="earphones.jpg" alt="Studio Wireless Headphones" class="electronics-card__img">
 
-            <div class="product-grid">
-                <div class="product-card">
-                    <img class="product" src="earphones.jpg" alt="Earphones">
-                    <h3>Earphones</h3>
-                    <p>$19.99</p>
-                    
-                </div>
-                
-                <div class="product-card">
-                    <img class="product" src="headphones.jpg" alt="Headphones">
-                    <h3>Headphones</h3>
-                    <p>$29.99</p>
-                    
-                </div>
-                
-                  <div class="product-card">
-                    <img class="product" src="laptop.jpg" alt="laptop">
-                    <h3>Laptop</h3>
-                    <p>$29.99</p>
-                    
-                </div>
+      <div class="electronics-card__body">
+        <div class="electronics-card__text">
+          <h3>Studio Wireless Headphones</h3>
+          <p>Active noise cancellation, 30-hour battery life, and low-latency USB-C audio.</p>
+        </div>
 
-                  <div class="product-card">
-                    <img class="product" src="mousepad.jpg" alt="mousepad">
-                    <h3>Mousepad</h3>
-                    <p>$29.99</p>
-                </div>
+        <div class="electronics-card__footer">
+          <span class="electronics-card__price">$129.00</span>
+          <button type="button" class="electronics-card__btn">Add to Cart</button>
+        </div>
+      </div>
+    </article>
 
-            </div>
-        </section>
+    <article class="electronics-card" data-product-id="elec-2">
+      <img src="laptop.jpg" alt="75% Mechanical Keyboard" class="electronics-card__img">
+
+      <div class="electronics-card__body">
+        <div class="electronics-card__text">
+          <h3>75% Mechanical Keyboard</h3>
+          <p>Hot-swappable switches, PBT keycaps, and dual wireless/wired desk setup.</p>
+        </div>
+
+        <div class="electronics-card__footer">
+          <span class="electronics-card__price">$89.00</span>
+          <button type="button" class="electronics-card__btn">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
     </main>
 </body>
 
 <script src="electronics.js"></script>
+<script src="add-to-cart.js" defer></script>
