@@ -126,3 +126,14 @@ document.querySelectorAll('.about-band, .contact-form-section').forEach((el) => 
     revealObserver.observe(el);
   }
 });
+
+window.addEventListener("DOMContentLoaded", () => {
+  const track = document.getElementById("showcaseTrack");
+  if (!track) return;
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      track.classList.add("is-settled");
+    });
+  });
+});
