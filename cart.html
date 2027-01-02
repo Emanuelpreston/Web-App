@@ -2,33 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Cart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="cart.css">
 </head>
-
-
 <body>
-   <video autoplay muted loop play id='bg-video'>
-      <source src="9fe032012d42df4a850a2a87aed28b43.mp4">
-   </video>
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="9fe032012d42df4a850a2a87aed28b43.mp4" type="video/mp4">
+  </video>
 
   <header class="navbar">
     <h1>Your Shopping Cart</h1>
     <a href="main.html">← Back to Store</a>
-    
   </header>
 
   <main class="cart-container">
+    <h2>Order summary</h2>
     <ul class="cart-items"></ul>
-    <p>Total: $<span class="cart-total">0.00</span></p>
+    <p>Total <span class="amount">$<span class="cart-total">0.00</span></span></p>
     <button class="checkout-btn">Checkout</button>
   </main>
 
   <!-- Connect the cart page script -->
   <script src="cart.js"></script>
-  
-
 </body>
-
-
 </html>

@@ -12,7 +12,8 @@
      
     
 
-   <header class="navbar">
+   <!-- Replace your old <header> with this -->
+<header class="navbar">
   <h1>Saves</h1>
 
   <nav class="categories" aria-label="Categories">
@@ -21,10 +22,18 @@
       <li><a href="clothing.html">Clothing</a></li>
       <li><a href="home_kitchen.html">Home &amp; Kitchen</a></li>
       <li><a href="books.html">Books</a></li>
+      <li><a href="about.html">About me</a></li>
     </ul>
   </nav>
 
-  <a href="cart.html" class="cart-btn">&#128722; <span class="cart-count">0</span></a>
+  <a href="cart.html" class="cart-btn" aria-label="View cart">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="20" r="1.5"/>
+      <circle cx="18" cy="20" r="1.5"/>
+      <path d="M2 3h3l2.7 12.4h11.5L22 7H6"/>
+    </svg>
+    <span class="cart-count">0</span>
+  </a>
 </header>
 
 
