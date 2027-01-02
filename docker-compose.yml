@@ -29,6 +29,9 @@ services:
       DB_USER: dev_user
       DB_PASSWORD: devpassword
       DB_NAME: ecommerce_db
+      EMAIL_API_KEY: ${EMAIL_API_KEY}
+      EMAIL_FROM: ${EMAIL_FROM}
+      OWNER_EMAIL: ${OWNER_EMAIL}
     depends_on:
       db:
         condition: service_healthy

@@ -14,6 +14,9 @@ const db = mysql.createPool({
   connectionLimit: 10
 });
 
+
+
+
 app.use(express.json());
 app.use(express.static(__dirname));
 
@@ -27,6 +30,10 @@ app.get('/api/orders', (req, res) => {
     res.json({ data: rows });
   });
 });
+
+
+
+
 
 // Get a single order (read one)
 app.get('/api/orders/:id', (req, res) => {
@@ -47,6 +54,9 @@ app.get('/api/orders/:id', (req, res) => {
   });
 });
 
+
+
+
 // Create an order (RESTful resource endpoint)
 app.post('/api/orders', (req, res) => {
   const { cartItems, totalAmount } = req.body;
@@ -65,17 +75,51 @@ app.post('/api/orders', (req, res) => {
       return res.status(500).json({ error: 'Database save failed' });
     }
 
+    const orderId = result.insertId;
     const createdOrder = {
-      id: result.insertId,
+      id: orderId,
       totalAmount,
       cartItems
     };
 
+    if (process.env.EMAIL_API_KEY && process.env.OWNER_EMAIL) {
+      const itemsText = cartItems
+        .map((item) => `- ${item.title || item.name || 'Item'}: $${Number(item.price || 0).toFixed(2)}`)
+        .join('\n');
+
+      fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${process.env.EMAIL_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: process.env.EMAIL_FROM || 'onboarding@resend.dev',
+          to: process.env.OWNER_EMAIL,
+          subject: `New Order #${orderId} — $${Number(totalAmount).toFixed(2)}`,
+          text: `A new order was saved.\n\nOrder ID: ${orderId}\nTotal: $${Number(totalAmount).toFixed(2)}\n\nItems:\n${itemsText}`,
+        }),
+      })
+        .then(async (emailRes) => {
+          if (!emailRes.ok) {
+            const errBody = await emailRes.text();
+            console.error('Resend API error:', emailRes.status, errBody);
+          }
+        })
+        .catch((emailErr) => console.error('Email request failed:', emailErr));
+    }
+
     res.status(201)
-      .location(`/api/orders/${result.insertId}`)
+      .location(`/api/orders/${orderId}`)
       .json({ data: createdOrder });
   });
 });
+
+
+
+
+
+
 
 // Optional: keep /api/checkout pointing to the same handler so old frontend calls don't break
 app.post('/api/checkout', (req, res) => {
